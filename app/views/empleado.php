@@ -28,7 +28,7 @@ if (!isset($_SESSION["id_usuario"]) || $_SESSION["rol"] !== "empleado") {
                 <nav class="main-nav">
                     <ul>
                         <li><a href="../../inicio.html">Inicio</a></li>
-                        <li><a href="../../catalogo.html">Catálogo de Vehículos</a></li>
+                        <li><a href="../../catalogo.php">Catálogo de Vehículos</a></li>
                         <li>
                             <a href="../../admin/reservas.php">Gestión de reservas</a>
                         </li>
@@ -56,7 +56,7 @@ if (!isset($_SESSION["id_usuario"]) || $_SESSION["rol"] !== "empleado") {
                     Gestionar reservas
                 </a>
 
-                <a href="../../catalogo.html" class="btn btn-secundario">
+                <a href="../../catalogo.php" class="btn btn-secundario">
                     Consultar vehículos
                 </a>
             </section>

@@ -1,169 +1,91 @@
-
 <?php
-require_once "conexion.php";
+require_once "auth.php";
+require_once "layout.php";
 
-// Consultar usuarios registrados
-$sql = "SELECT id_usuario, nombre, apellidos, correo, telefono, rol, fecha_registro
-        FROM usuarios
-        ORDER BY id_usuario DESC";
+$f_q = trim($_GET["q"] ?? "");
+$f_rol = $_GET["rol"] ?? "";
 
-$resultado = $conexion->query($sql);
-
-if (!$resultado) {
-    die("Error al consultar usuarios: " . $conexion->error);
+$where = [];
+$tipos = "";
+$params = [];
+if ($f_q !== "") {
+    $where[] = "(CONCAT(nombre, ' ', apellidos) LIKE ? OR correo LIKE ?)";
+    $tipos .= "ss";
+    $params[] = "%" . $f_q . "%";
+    $params[] = "%" . $f_q . "%";
 }
+if ($f_rol === "admin" || $f_rol === "cliente") {
+    $where[] = "rol = ?";
+    $tipos .= "s";
+    $params[] = $f_rol;
+}
+
+$sql = "SELECT id_usuario, nombre, apellidos, correo, telefono, rol, activo, fecha_registro
+        FROM usuarios" . ($where ? " WHERE " . implode(" AND ", $where) : "") . "
+        ORDER BY id_usuario DESC";
+$stmt = $conexion->prepare($sql);
+if ($params) { $stmt->bind_param($tipos, ...$params); }
+$stmt->execute();
+$resultado = $stmt->get_result();
+
+admin_inicio("Gestión de usuarios", "Administración de los usuarios registrados en el sistema.", "usuarios");
 ?>
+<section class="seccion-informacion">
+    <h2>Usuarios del sistema</h2>
 
-<!DOCTYPE html>
-<html lang="es">
+    <form method="get" class="barra-filtros">
+        <div class="campo"><label>Buscar</label>
+            <input type="text" name="q" value="<?php echo e($f_q); ?>" placeholder="Nombre o correo"></div>
+        <div class="campo"><label>Rol</label>
+            <select name="rol"><option value="">Todos</option>
+                <option value="admin"<?php echo $f_rol === "admin" ? " selected" : ""; ?>>Administrador</option>
+                <option value="cliente"<?php echo $f_rol === "cliente" ? " selected" : ""; ?>>Cliente</option></select></div>
+        <button class="btn-admin" type="submit">Filtrar</button>
+        <a class="btn-admin secundario" href="usuarios.php">Limpiar</a>
+    </form>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <p>Total: <strong><?php echo $resultado->num_rows; ?></strong></p>
 
-    <title>Gestión de usuarios | Ruta Tica Rent a Car</title>
-
-    <link rel="stylesheet" href="../css/estilos-admin.css">
-</head>
-
-<body>
-
-    <div class="contenedor">
-
-        <!-- Menú lateral -->
-        <aside class="menu-lateral">
-
-            <div class="logo">
-                <h2>Ruta Tica</h2>
-                <p>Rent a Car</p>
-            </div>
-
-            <nav>
-                <ul>
-                    <li>
-                        <a href="index.php">Panel principal</a>
-                    </li>
-
-                    <li>
-                        <a href="usuarios.php" class="activo">
-                            Gestión de usuarios
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="reservas.php">Gestión de reservas</a>
-                    </li>
-
-                    <li>
-                        <a href="pagos.php">Gestión de pagos</a>
-                    </li>
-                </ul>
-            </nav>
-
-        </aside>
-
-        <!-- Contenido principal -->
-        <main class="contenido">
-
-            <header class="encabezado">
-
-                <div>
-                    <h1>Gestión de usuarios</h1>
-                    <p>Administración de los usuarios registrados en el sistema.</p>
-                </div>
-
-                <div class="administrador">
-                    <span>Administrador</span>
-                </div>
-
-            </header>
-
-            <!-- Tabla de usuarios -->
-            <section class="seccion-informacion">
-
-                <h2>Usuarios del sistema</h2>
-
-                <p>
-                    Total de usuarios registrados:
-                    <strong><?php echo $resultado->num_rows; ?></strong>
-                </p>
-
-                <div class="tabla-contenedor">
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Nombre</th>
-                                <th>Correo</th>
-                                <th>Teléfono</th>
-                                <th>Rol</th>
-                                <th>Fecha de registro</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            <?php if ($resultado->num_rows > 0): ?>
-
-                                <?php while ($usuario = $resultado->fetch_assoc()): ?>
-
-                                    <tr>
-                                        <td>
-                                            <?php echo htmlspecialchars($usuario["id_usuario"]); ?>
-                                        </td>
-
-                                        <td>
-                                            <?php
-                                            echo htmlspecialchars(
-                                                $usuario["nombre"] . " " . $usuario["apellidos"]
-                                            );
-                                            ?>
-                                        </td>
-
-                                        <td>
-                                            <?php echo htmlspecialchars($usuario["correo"]); ?>
-                                        </td>
-
-                                        <td>
-                                            <?php echo htmlspecialchars($usuario["telefono"] ?? ""); ?>
-                                        </td>
-
-                                        <td>
-                                            <?php echo htmlspecialchars($usuario["rol"]); ?>
-                                        </td>
-
-                                        <td>
-                                            <?php echo htmlspecialchars($usuario["fecha_registro"]); ?>
-                                        </td>
-                                    </tr>
-
-                                <?php endwhile; ?>
-
-                            <?php else: ?>
-
-                                <tr>
-                                    <td colspan="6">
-                                        No hay usuarios registrados en la base de datos.
-                                    </td>
-                                </tr>
-
-                            <?php endif; ?>
-
-                        </tbody>
-                    </table>
-
-                </div>
-
-            </section>
-
-            <footer class="pie-pagina">
-                <p>Ruta Tica Rent a Car | Gestión de usuarios</p>
-            </footer>
-
-        </main>
-
+    <div class="tabla-contenedor">
+        <table>
+            <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Rol</th><th>Estado</th><th>Registro</th><th>Acciones</th></tr></thead>
+            <tbody>
+            <?php if ($resultado->num_rows === 0): ?>
+                <tr><td colspan="8">No hay usuarios con esos criterios.</td></tr>
+            <?php endif; ?>
+            <?php while ($u = $resultado->fetch_assoc()):
+                $es_yo = (int) $u["id_usuario"] === (int) $_SESSION["id_usuario"]; ?>
+                <tr>
+                    <td><?php echo e($u["id_usuario"]); ?></td>
+                    <td><?php echo e($u["nombre"] . " " . $u["apellidos"]); ?></td>
+                    <td><?php echo e($u["correo"]); ?></td>
+                    <td><?php echo e($u["telefono"]); ?></td>
+                    <td><?php echo e($u["rol"]); ?></td>
+                    <td><span class="etiqueta <?php echo $u["activo"] ? "activo" : "inactivo"; ?>"><?php echo $u["activo"] ? "Activo" : "Inactivo"; ?></span></td>
+                    <td><?php echo e($u["fecha_registro"]); ?></td>
+                    <td class="acciones">
+                        <?php if ($es_yo): ?>
+                            <em>(su cuenta)</em>
+                        <?php else: ?>
+                        <form method="post" action="usuario_accion.php">
+                            <?php echo csrf_campo(); ?>
+                            <input type="hidden" name="id" value="<?php echo (int) $u["id_usuario"]; ?>">
+                            <select name="rol">
+                                <option value="cliente"<?php echo $u["rol"] === "cliente" ? " selected" : ""; ?>>cliente</option>
+                                <option value="admin"<?php echo $u["rol"] === "admin" ? " selected" : ""; ?>>admin</option>
+                            </select>
+                            <button class="btn-admin pequeno" name="accion" value="rol" type="submit">Cambiar rol</button>
+                            <button class="btn-admin pequeno secundario" name="accion" value="alternar" type="submit">
+                                <?php echo $u["activo"] ? "Desactivar" : "Activar"; ?></button>
+                            <button class="btn-admin pequeno peligro" name="accion" value="eliminar" type="submit"
+                                    onclick="return confirm('¿Eliminar este usuario?');">Eliminar</button>
+                        </form>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endwhile; ?>
+            </tbody>
+        </table>
     </div>
-
-</body>
-</html>
+</section>
+<?php admin_fin("Gestión de usuarios"); ?>

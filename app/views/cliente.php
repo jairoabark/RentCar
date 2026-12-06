@@ -28,7 +28,7 @@ if (!isset($_SESSION["id_usuario"]) || $_SESSION["rol"] !== "cliente") {
                 <nav class="main-nav">
                     <ul>
                         <li><a href="../../inicio.html">Inicio</a></li>
-                        <li><a href="../../catalogo.html">Catálogo de Vehículos</a></li>
+                        <li><a href="../../catalogo.php">Catálogo de Vehículos</a></li>
                         <li><a href="../../mis-reservas.html">Mis reservas</a></li>
                         <li><a href="cerrar_sesion.php" class="btn btn-sesion">Cerrar sesión</a></li>
                     </ul>
@@ -43,7 +43,7 @@ if (!isset($_SESSION["id_usuario"]) || $_SESSION["rol"] !== "cliente") {
 
                 <p>Desde aquí puedes consultar los vehículos disponibles y administrar tus reservaciones.</p>
 
-                <a href="../../catalogo.html" class="btn">Explorar vehículos</a>
+                <a href="../../catalogo.php" class="btn">Explorar vehículos</a>
 
                 <a href="../../mis-reservas.html" class="btn btn-secundario">Consultar mis reservas</a>
             </section>

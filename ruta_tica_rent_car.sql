@@ -77,7 +77,7 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id_usuario`, `nombre`, `apellidos`, `correo`, `telefono`, `contrasena`, `rol`, `fecha_registro`) VALUES
-(1, 'Henry', 'Gomez', 'henry.prueba@rutaticar.com', '88888888', 'prueba123', 'admin', '2026-11-08 22:18:17');
+(1, 'Henry', 'Gomez', 'henry.prueba@rutaticar.com', '88888888', '$2b$12$Wo5D1PzuL2ZNvGNutubq4uZP/YOZ/qBkKO4H4wKLTb/cXt.wkFscu', 'admin', '2026-11-08 22:18:17');
 
 --
 -- Índices para tablas volcadas

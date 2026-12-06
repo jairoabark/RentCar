@@ -338,3 +338,40 @@ body {
         padding: 15px;
     }
 }
+
+
+/* ==========================================
+   GESTIÓN (CRUD, filtros, formularios, alertas)
+   ========================================== */
+
+.alerta { padding: 12px 18px; border-radius: 6px; margin-bottom: 20px; font-size: 14px; }
+.alerta-exito { background: #e6f4ea; color: #1e6b34; border: 1px solid #b7dfc2; }
+.alerta-error { background: #fdecea; color: #a1281c; border: 1px solid #f5c2bd; }
+
+.barra-filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 15px 0 20px; }
+.barra-filtros .campo { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.barra-filtros input, .barra-filtros select,
+.formulario input, .formulario select, .tabla-contenedor td select {
+    padding: 8px 10px; border: 1px solid #c5ced8; border-radius: 6px; font-size: 14px; background: #fff;
+}
+
+.btn-admin { display: inline-block; padding: 8px 14px; border: 0; border-radius: 6px; cursor: pointer;
+    background: #1e456b; color: #fff; font-size: 14px; text-decoration: none; }
+.btn-admin:hover { background: #102b46; }
+.btn-admin.secundario { background: #6c7a89; }
+.btn-admin.peligro { background: #c0392b; }
+.btn-admin.exito { background: #2e8b57; }
+.btn-admin.pequeno { padding: 5px 10px; font-size: 12px; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.acciones form { display: inline; margin: 0; }
+
+.etiqueta { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; background: #e3e8ee; }
+.etiqueta.activo, .etiqueta.pagado, .etiqueta.confirmada, .etiqueta.finalizada { background: #d6f0de; color: #1e6b34; }
+.etiqueta.inactivo, .etiqueta.cancelada, .etiqueta.reembolsado { background: #f8d9d6; color: #a1281c; }
+.etiqueta.pendiente { background: #fff1c9; color: #7a5b00; }
+
+.formulario { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.formulario .campo { display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
+.formulario .completo { grid-column: 1 / -1; }
+.miniatura { width: 70px; height: 46px; object-fit: cover; border-radius: 4px; background: #e3e8ee; }

@@ -21,7 +21,7 @@ if (empty($correo) || empty($contrasena)) {
 }
 
 // Buscar el usuario por su correo electrónico
-$sql = "SELECT id_usuario, nombre, apellidos, correo, contrasena, rol
+$sql = "SELECT id_usuario, nombre, apellidos, correo, contrasena, rol, activo
         FROM usuarios
         WHERE correo = ?";
 
@@ -39,7 +39,7 @@ $resultado = $stmt->get_result();
 // Verificar las credenciales
 if ($usuario = $resultado->fetch_assoc()) {
 
-    if (password_verify($contrasena, $usuario["contrasena"])) {
+    if ((int) $usuario["activo"] === 1 && password_verify($contrasena, $usuario["contrasena"])) {
 
         // Regenerar el identificador de sesión
         session_regenerate_id(true);

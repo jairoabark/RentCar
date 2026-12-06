@@ -2,7 +2,7 @@
 
 $host = "localhost";
 $usuario = "root";
-$contrasena = "";
+$contrasena = "4664";
 $base_datos = "ruta_tica_rent_car";
 
 $conexion = new mysqli(
