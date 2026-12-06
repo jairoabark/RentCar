@@ -1,0 +1,32 @@
+RUTA TICA RENT A CAR - MÓDULO DE RESERVACIONES
+
+1. Copie el contenido de esta carpeta dentro de htdocs/RentCar.
+2. Inicie Apache y MySQL desde XAMPP.
+3. Abra phpMyAdmin y seleccione la base ruta_tica_rent_car.
+4. Compruebe que ya ejecutó migracion_catalogo_admin.sql. La tabla vehiculos debe existir y tener los vehículos activos.
+5. Ejecute migracion_reservaciones_integrante2.sql una sola vez (el script puede volver a ejecutarse sin repetir las columnas).
+6. Revise admin/conexion.php y confirme que los datos de conexión coinciden con su instalación local.
+7. Ingrese al sistema desde http://localhost/RentCar/app/views/login.html.
+8. Inicie sesión con un usuario cuyo rol sea cliente. Desde su panel podrá abrir Reservación y Mis reservas.
+
+FUNCIONALIDADES
+- Crear una reservación asociada al usuario autenticado.
+- Consultar únicamente las reservaciones del cliente que inició sesión.
+- Modificar fechas, vehículo, seguro, hora y lugares de retiro/devolución.
+- Cancelar una reservación sin borrar el registro.
+- Consultar disponibilidad con validación de cruces de fechas en MySQL.
+- Calcular el total usando el precio diario del vehículo, seguro e IVA del 13%.
+- Enviar un correo de confirmación al correo guardado en la sesión.
+
+CORREO ELECTRÓNICO
+El módulo utiliza la función mail() de PHP. XAMPP normalmente no viene configurado para enviar correo directamente.
+Para activar el envío real, configure un servidor SMTP mediante sendmail en php.ini o adapte la función reserva_enviar_correo() de reservas_common.php para utilizar PHPMailer y las credenciales SMTP de una cuenta autorizada.
+Puede definir las variables de entorno RENTCAR_MAIL_FROM y RENTCAR_MAIL_NAME para indicar el remitente.
+No publique contraseñas SMTP ni credenciales privadas en GitHub.
+
+NOTAS
+- Las fechas se validan tanto en el navegador como en el servidor.
+- La disponibilidad se vuelve a comprobar al guardar o modificar; no se confía únicamente en JavaScript.
+- Los estados pendiente y confirmada bloquean las fechas. Las reservas canceladas y finalizadas no bloquean nuevas reservas.
+- Se conserva el campo reservas.vehiculo para que el panel administrativo existente siga mostrando el nombre del vehículo.
+- Las páginas HTML antiguas de reservas se sustituyen en los enlaces por sus versiones PHP dinámicas.

@@ -50,7 +50,7 @@ $total = count($vehiculos);
                 <ul>
                     <li><a href="inicio.html">Inicio</a></li>
                     <li><a href="catalogo.php" class="active">Catálogo de Vehículos</a></li>
-                    <li><a href="reservacion.html">Reservación</a></li>
+                    <li><a href="reservacion.php">Reservación</a></li>
                     <li><a href="app/views/login.html" class="btn btn-sesion">Iniciar Sesión</a></li>
                 </ul>
             </nav>
@@ -130,6 +130,7 @@ $total = count($vehiculos);
                             <p>Categoría: <?php echo h($cat); ?></p>
                             <p>Transmisión: <?php echo h($trans); ?></p>
                             <p class="precio">₡<?php echo number_format((float) $v["precio_dia"], 0, ",", "."); ?> / día</p>
+                            <p><a class="btn btn-principal" href="reservacion.php?vehiculo=<?php echo (int) $v["id_vehiculo"]; ?>">Reservar este vehículo</a></p>
                             <details>
                                 <summary>Ver detalles</summary>
                                 <div class="detalles">
