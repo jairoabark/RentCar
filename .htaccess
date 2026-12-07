@@ -1,0 +1,4 @@
+# Impide abrir el historial de git desde el navegador
+RedirectMatch 404 /\.git
+
+DirectoryIndex index.php
