@@ -1,5 +1,11 @@
 # Configuraciones privadas de NetBeans
 nbproject/private/
 
+# Configuracion local con contrasenas
+config/config.local.php
+
+# Correos guardados en modo local
+storage/correos/*.html
+
 # Archivos temporales
 *.log
